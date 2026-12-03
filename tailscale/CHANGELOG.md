@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.106.3.0
+
+- Tailscale package updated to version `1.106.3`
+
+
 ## 1.104.7.0
 
 - Tailscale package updated to version `1.104.7`
