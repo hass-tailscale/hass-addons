@@ -1,0 +1,6 @@
+# Scripts are copied into the add-on image and must remain LF on Windows checkouts.
+*.sh text eol=lf
+
+# Left out of GitHub source archives.
+.github/ export-ignore
+AGENTS.md export-ignore
