@@ -122,6 +122,16 @@ Note: Tailscale may say "This machine has IP forwarding disabled and cannot rela
 
 See [Subnet routers](https://tailscale.com/docs/features/subnet-routers) for more information.
 
+### Option: `disable_snat_subnet_routes`
+
+By default, devices on the subnets you share with `advertise_routes` see traffic from Tailscale as coming from your Home Assistant. Setting this option to `true` lets them see the Tailscale IP address it really came from.
+
+This only works when `userspace_networking` is `false`. The devices on those subnets also need a route for `100.64.0.0/10` that points to your Home Assistant's local IP address, or their replies won't get back. Avoid combining it with `advertise_exit_node`, as internet traffic through the exit node may stop working.
+
+This value defaults to `false`.
+
+See [Subnet routers](https://tailscale.com/docs/features/subnet-routers) for more information.
+
 ### Option: `advertise_exit_node`
 
 This option (if set) advertises that other clients can use the Tailscale instance running on your Home Assistant to connect to the internet (similar to a regular VPN service).
@@ -140,6 +150,8 @@ See [Exit nodes (route all traffic)](https://tailscale.com/docs/features/exit-no
 
 This option (if set) configures Tailscale to route all non-Tailscale internet traffic through the specified Tailscale peer IP.
 
+This has no effect on Home Assistant's own traffic unless `userspace_networking` is `false`.
+
 If enabled, you will need to have preconfigured the specified IP as an exit node. See the [Exit nodes (route all traffic)](https://tailscale.com/docs/features/exit-nodes) for more information.
 
 ### Option: `login_server`
@@ -148,13 +160,21 @@ This option (if set) configures to use an alternative login server. This allows 
 
 ### Option: `accept_routes`
 
-This option (if set) configures Tailscale to enable connectivity to 100.64.0.0/10 style Tailscale IP addresses.
+Setting this option to `true` lets Home Assistant connect to subnets that other devices on your Tailscale network share, such as the local network at another house. It isn't needed to reach Tailscale IP addresses, or to share your own network (see `advertise_routes`).
 
-See [Subnets](https://tailscale.com/docs/features/subnets) for more information.
+This has no effect on Home Assistant's own traffic unless `userspace_networking` is `false`.
+
+This value defaults to `false`.
+
+See [Subnet routers](https://tailscale.com/docs/features/subnet-routers) for more information.
 
 ### Option: `userspace_networking`
 
-This option (if set) configures tailscale to use its userspace networking mode. This should be unnecessary, but it can be tested if connectivity issues occur.
+This option makes Tailscale run without adding a network interface to your system. It is the most compatible mode, and you can still reach Home Assistant, use `advertise_routes` and use `advertise_exit_node`.
+
+Its limit is that Home Assistant can't start connections to other devices on your Tailscale network. If you need that, or want to use `exit_node`, `accept_routes` or `disable_snat_subnet_routes`, set this option to `false`. Tailscale then adds a network interface and changes routes and firewall rules on your system, which can conflict with other VPNs. Make the change while you're at home, in case you lose remote access.
+
+This value defaults to `true`.
 
 See [Userspace networking mode (for containers)](https://tailscale.com/docs/concepts/userspace-networking) for more information.
 
