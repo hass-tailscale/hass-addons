@@ -1,7 +1,7 @@
-# Home Assistant Add-ons: @tsujamin's repository
+# Home Assistant Apps: @tsujamin's repository
 
-This repository contains additional add-ons for your Home Assistant.
-These add-ons are primarily used only by the author; as such, your individual mileage may vary.
+This repository contains additional apps (formerly known as add-ons) for your Home Assistant.
+These apps are primarily used only by the author; as such, your individual mileage may vary.
 
 ## Installation
 
@@ -13,16 +13,18 @@ These add-ons are primarily used only by the author; as such, your individual mi
 
 ### Manual Installation
 
-A user can add a repository by going to the Supervisor panel in Home Assistant, clicking the store icon in the top-right, copying and pasting the repository URL into the repository text area, then clicking Save.
+1. In Home Assistant, go to **Settings** > **Apps** > **Install app**.
+2. Open the three-dot menu in the top right corner and select **Repositories**.
+3. Select **Add**, enter `https://github.com/hass-tailscale/hass-addons`, and select **Add** again.
 
-See ["Create an add-on repository"](https://developers.home-assistant.io/docs/add-ons/repository/) for more information.
+See the [Tailscale app documentation](https://github.com/hass-tailscale/hass-addons/blob/main/tailscale/DOCS.md) for how to install and set it up.
 
-## Repository Add-ons
+## Repository Apps
 
-- **[Tailscale](https://github.com/hass-tailscale/hass-addons/blob/main/tailscale/README.md)**: A Tailscale add-on for Home Assistant, allowing you to connect your Home Assistant instance to your Tailscale network.
+- **[Tailscale](https://github.com/hass-tailscale/hass-addons/blob/main/tailscale/README.md)**: A Tailscale app for Home Assistant, allowing you to connect your Home Assistant instance to your Tailscale network.
 
 ## Updates
 
-A scheduled GitHub Actions workflow checks for new stable Tailscale releases and commits a version bump when one is published. Home Assistant then offers the update, and the add-on is built on your device when you install it.
+A scheduled GitHub Actions workflow checks for new stable Tailscale releases and commits a version bump when one is published. Home Assistant then offers the update, and the app is built on your device when you install it.
 
 [supervisor-badge]: https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg

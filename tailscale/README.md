@@ -1,22 +1,21 @@
-# Home Assistant Add-on: Tailscale
+# Home Assistant App: Tailscale
 
-![Supports aarch64 Architecture][aarch64-shield] ![Supports amd64 Architecture][amd64-shield] ![Supports armhf Architecture][armhf-shield] ![Supports armv7 Architecture][armv7-shield] ![Supports i386 Architecture][i386-shield]
+![Supports aarch64 Architecture][aarch64-shield] ![Supports amd64 Architecture][amd64-shield]
 
-This add-on installs Tailscale, a zero-config VPN, enabling you to remotely access your Home Assistant system away from your home network.
+Home Assistant no longer supports 32-bit systems (`armhf`, `armv7`, and `i386`), and they don't receive app updates.
 
-This is an unofficial add-on, and usage of Tailscale is subject to their [Terms of Service](https://tailscale.com/terms).
+This app (formerly known as an add-on) installs Tailscale, a zero-config VPN, enabling you to remotely access your Home Assistant system away from your home network.
 
-For more information, see the add-on documentation and the Tailscale [website](https://tailscale.com).
+This is an unofficial app, and usage of Tailscale is subject to their [Terms of Service](https://tailscale.com/terms).
+
+For more information, see the [app documentation](https://github.com/hass-tailscale/hass-addons/blob/main/tailscale/DOCS.md) and the Tailscale [website](https://tailscale.com).
 
 > [!TIP]
-> If you are having issues starting/building the add-on after an update:
-
-1. Wait 24 hours
-2. **Rebuild** the add-on using the button in the add-on's page in Home Assistant Supervisor.
-3. If the app still does not start, raise an [issue](https://github.com/hass-tailscale/hass-addons/issues).
+> If you are having issues starting/building the app after an update:
+>
+> 1. Wait 24 hours
+> 2. Go to **Settings** > **Apps** > **Tailscale**, open the three-dot menu on the **Info** tab, and select **Rebuild**.
+> 3. If the app still does not start, raise an [issue](https://github.com/hass-tailscale/hass-addons/issues).
 
 [aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 [amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
-[armhf-shield]: https://img.shields.io/badge/armhf-yes-green.svg
-[armv7-shield]: https://img.shields.io/badge/armv7-yes-green.svg
-[i386-shield]: https://img.shields.io/badge/i386-yes-green.svg

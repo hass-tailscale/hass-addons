@@ -1,24 +1,25 @@
-# Home Assistant Add-on: Tailscale
+# Home Assistant App: Tailscale
+
+Home Assistant renamed add-ons to apps in version 2026.2. If you're on an older version, look for **Add-ons** instead of **Apps** in the steps below.
 
 ## Quick Installation
 
 1. Open this [My Home Assistant Redirect Link](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fhass-tailscale%2Fhass-addons)
 2. Enter your Home Assistant instance (if not already) and click “save.”
 3. You will get a warning: "Open page in your Home Assistant? You've been linked to the page that will show the add app repository dialog with a specific repository URL pre-filled."
-4. Click “Open Link,” and you’ll be taken to the add-on store with the repository URL pre-filled. Click “Add” to add the repository.
-5. Wait for the page to finish reloading, find the “Tailscale” add-on, and click it.
+4. Click “Open Link,” and you’ll be taken to the app store with the repository URL pre-filled. Click “Add” to add the repository.
+5. Wait for the page to finish reloading, find the “Tailscale” app, and click it.
 6. Click on the “Install” button.
 
 ## Manual Installation
 
-Follow these steps to get the add-on installed on your system:
+Follow these steps to get the app installed on your system:
 
-1. Navigate in your Home Assistant frontend to **Supervisor** -> **Add-on Store**.
-2. Click the “dot dot dot” icon in the top right corner, followed by the **Repositories** button.
-3. Enter `https://github.com/hass-tailscale/hass-addons` as the new repository and click Add.
-4. Click the `dot dot dot` icon in the top right corner again, and click the **Reload** button.
-5. Wait for the page to finish reloading, find the “Tailscale” add-on, and click it.
-6. Click on the “Install” button.
+1. Navigate in your Home Assistant frontend to **Settings** -> **Apps** -> **Install app**.
+2. Click the three-dot menu in the top right corner, followed by **Repositories**.
+3. Click **Add**, enter `https://github.com/hass-tailscale/hass-addons` as the new repository, and click **Add** again.
+4. Go back to the app store, find the “Tailscale” app, and click it. If it isn't listed, refresh your browser.
+5. Click on the “Install” button.
 
 ## How to use
 
@@ -30,8 +31,8 @@ Once you have an account registered, follow the following steps to start using t
 
 1. Log into the [Tailscale admin portal](https://login.tailscale.com/admin/authkeys) and navigate to the **Keys** section.
 2. You will need to generate an **Authentication Key** that the add-on will use to join your system to your Tailscale account. It is recommended that you generate a **One-off key** (see `auth_key` below for more details).
-3. Navigate in your Home Assistant frontend to **Supervisor** -> **Dashboard** and click on the **Tailscale** addon.
-4. From the **Tailscale** page in your Home Assistant addons, navigate to **Configuration** and add the following line before saving (substituting `tskey-aaaaaaa...` for the key generated in step 2).
+3. Navigate in your Home Assistant frontend to **Settings** -> **Apps** and click on the **Tailscale** app.
+4. From the **Tailscale** page in your Home Assistant apps, navigate to **Configuration** and add the following line before saving (substituting `tskey-aaaaaaa...` for the key generated in step 2).
 
    ```yaml
    auth_key: tskey-aaaaaaaaaaaaaaaaaaaaaaaa
