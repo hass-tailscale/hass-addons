@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.106.6.2
+
+- Fixes the auth key being shown in the add-on log when Tailscale refused to start because of a changed setting. If you use a reusable key and have shared a log that contains `--auth-key=`, create a new key in the [Tailscale admin console](https://login.tailscale.com/admin/authkeys), save it as `auth_key`, then revoke the old one
+
 ## 1.106.6.1
 
 - Fixes the add-on failing to start after an option such as `ssh`, `advertise_routes` or `exit_node` was turned off or cleared. `reset` is no longer needed for this

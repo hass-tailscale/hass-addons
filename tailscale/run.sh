@@ -11,7 +11,16 @@ TAILSCALED_FLAGS=("-statedir" "/data" "-state" "/data/tailscaled.state" "-socket
 # every option each time, including the ones that are off. It also refuses
 # repeated flags, so add each flag only once.
 if bashio::config.has_value 'auth_key'; then
-    TAILSCALE_FLAGS+=('-authkey' "$(bashio::config 'auth_key')")
+    # Tailscale's error messages can repeat its arguments, so pass the key in a
+    # file to keep it out of the add-on log.
+    AUTH_KEY="$(bashio::config 'auth_key')"
+    if [[ "$AUTH_KEY" != file:* ]]; then
+        AUTH_KEY_FILE="$(mktemp)"
+        trap 'rm -f "$AUTH_KEY_FILE"' EXIT
+        printf '%s' "$AUTH_KEY" > "$AUTH_KEY_FILE"
+        AUTH_KEY="file:${AUTH_KEY_FILE}"
+    fi
+    TAILSCALE_FLAGS+=('-authkey' "$AUTH_KEY")
 fi
 
 if bashio::config.has_value 'force_reauth'; then
