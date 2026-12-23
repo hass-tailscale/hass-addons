@@ -19,7 +19,7 @@ See ["Create an add-on repository"](https://developers.home-assistant.io/docs/ad
 
 ## Repository Add-ons
 
-- **[Tailscale](https://github.com/hass-tailscale/hass-addons/tailscale/README.md)**: A Tailscale add-on for Home Assistant, allowing you to connect your Home Assistant instance to your Tailscale network.
+- **[Tailscale](https://github.com/hass-tailscale/hass-addons/blob/main/tailscale/README.md)**: A Tailscale add-on for Home Assistant, allowing you to connect your Home Assistant instance to your Tailscale network.
 
 ## Updates
 

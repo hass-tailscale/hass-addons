@@ -4,7 +4,7 @@
 
 1. Open this [My Home Assistant Redirect Link](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fhass-tailscale%2Fhass-addons)
 2. Enter your Home Assistant instance (if not already) and click “save.”
-3. You will get a warning: "Open page in your Home Assistant? You've been linked to the page that will show the add app repository dialog with a specific repository URL pre-filled."`
+3. You will get a warning: "Open page in your Home Assistant? You've been linked to the page that will show the add app repository dialog with a specific repository URL pre-filled."
 4. Click “Open Link,” and you’ll be taken to the add-on store with the repository URL pre-filled. Click “Add” to add the repository.
 5. Wait for the page to finish reloading, find the “Tailscale” add-on, and click it.
 6. Click on the “Install” button.
@@ -39,7 +39,7 @@ Once you have an account registered, follow the following steps to start using t
    # hostname: myassistant
    ```
 
-5. Navigate back the the **Info** tab and click **Start** to start using the add-on.
+5. Navigate back to the **Info** tab and click **Start** to start using the add-on.
 
 ## Known issues
 
@@ -225,7 +225,7 @@ To ensure you can access Home Assistant from your mobile app when you're using T
 
 - Click the name of your Home Assistant instance at the top of the menu (e.g., "Home")
 
-![Click your Home Assistant instnace at the top of the App Configuration menu](img/app_config.png)
+![Click your Home Assistant instance at the top of the App Configuration menu](img/app_config.png)
 
 - Update the External IP to the IP assigned to your Home Assistant by Tailscale (likely `100.X.Y.Z`). You will likely also need to specify the port (by default, this is `8123`).
 
@@ -237,4 +237,6 @@ To ensure you can access Home Assistant from your mobile app when you're using T
 
 ## Support
 
-Got questions? Open an issue at <https://github.com/hass-tailscale/hass-addons/issues>
+Got questions? Ask in [GitHub Discussions](https://github.com/orgs/hass-tailscale/discussions).
+
+Found a bug? Open an issue at <https://github.com/hass-tailscale/hass-addons/issues>
