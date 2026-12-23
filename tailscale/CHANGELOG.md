@@ -13,46 +13,37 @@
 
 - Tailscale package updated to version `1.106.6`
 
-
 ## 1.106.5.0
 
 - Tailscale package updated to version `1.106.5`
-
 
 ## 1.106.4.0
 
 - Tailscale package updated to version `1.106.4`
 
-
 ## 1.106.3.0
 
 - Tailscale package updated to version `1.106.3`
-
 
 ## 1.104.7.0
 
 - Tailscale package updated to version `1.104.7`
 
-
 ## 1.104.6.0
 
 - Tailscale package updated to version `1.104.6`
-
 
 ## 1.104.5.0
 
 - Tailscale package updated to version `1.104.5`
 
-
 ## 1.104.4.0
 
 - Tailscale package updated to version `1.104.4`
 
-
 ## 1.104.2.0
 
 - Tailscale package updated to version `1.104.2`
-
 
 ## 1.104.1.1
 

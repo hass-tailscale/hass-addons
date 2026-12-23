@@ -134,7 +134,6 @@ jobs:
               print "## " new ".0"
               print ""
               print entry
-              print ""
               next
             }
             { print }
