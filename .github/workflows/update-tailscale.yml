@@ -106,11 +106,26 @@ jobs:
             > /tmp/config.json.tmp
           mv /tmp/config.json.tmp tailscale/config.json
 
+          # Link to this version's entry in Tailscale's changelog. If it can't be
+          # found, link to the changelog itself: a missing link shouldn't hold up
+          # an update.
+          NOTES_URL=$(
+            curl -fsSL --retry 3 --max-time 60 https://tailscale.com/changelog/index.xml \
+              | grep -FA1 "<title>Tailscale v${NEW}</title>" \
+              | grep -oP '<link>\Khttps://tailscale\.com/changelog/#[\w-]+(?=</link>)'
+          ) || true
+          if [ -z "$NOTES_URL" ]; then
+            echo "::warning::No Tailscale changelog entry found for $NEW, linking to the main changelog page"
+            NOTES_URL="https://tailscale.com/changelog/"
+          fi
+
           # tailscale/CHANGELOG.md
+          # Keep the link out of the "## x.y.z.0" heading: Home Assistant matches
+          # that line exactly to pick which notes to show.
           if [ "$MODE" = "revert" ]; then
-            CHANGELOG_ENTRY="- Tailscale updated from \`${OLD}\` to \`${NEW}\` - upstream version \`${OLD}\` was pulled"
+            CHANGELOG_ENTRY="- Tailscale updated from \`${OLD}\` to \`${NEW}\` - upstream version \`${OLD}\` was pulled ([${NEW} release notes](${NOTES_URL}))"
           else
-            CHANGELOG_ENTRY="- Tailscale package updated to version \`${NEW}\`"
+            CHANGELOG_ENTRY="- Tailscale package updated to version \`${NEW}\` ([release notes](${NOTES_URL}))"
           fi
 
           awk -v new="$NEW" -v entry="$CHANGELOG_ENTRY" '
