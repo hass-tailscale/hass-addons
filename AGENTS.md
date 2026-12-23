@@ -12,7 +12,7 @@ Most users are Home Assistant users who add the repository from the UI, paste an
 
 **In scope:**
 
-- The Tailscale add-on: `Dockerfile`, `install.sh`, `run.sh`, `config.json`, `build.json`, and its docs (`README.md`, `DOCS.md`, `CHANGELOG.md`)
+- The Tailscale add-on: `Dockerfile`, `install.sh`, `run.sh`, `config.json`, and its docs (`README.md`, `DOCS.md`, `CHANGELOG.md`)
 - Passing the add-on's options through to `tailscale up` and `tailscaled`
 - The scheduled version-bump workflow (`.github/workflows/update-tailscale.yml`)
 - Repository docs, templates, and CI for the above
@@ -42,7 +42,7 @@ Home Assistant updates only when `version` in `tailscale/config.json` changes, a
 
 - The version is the Tailscale version plus one more number: `1.104.7.0` is Tailscale `1.104.7`, first add-on build.
 - For a change users will notice (a fix, a new option, a changed default), bump the last number (`1.104.7.0` to `1.104.7.1`) and add a `CHANGELOG.md` entry under that version, written for users.
-- Don't touch `TAILSCALE_VERSION` in `build.json` or the `Dockerfile`. The workflow owns it.
+- Don't touch `TAILSCALE_VERSION` in the `Dockerfile`. The workflow owns it.
 - Docs-only and CI-only changes need no version bump or changelog entry.
 
 ## Add-on options

@@ -44,7 +44,11 @@ jobs:
       - name: Get current version
         id: current
         run: |
-          VERSION=$(jq -r '.args.TAILSCALE_VERSION' tailscale/build.json)
+          VERSION=$(sed -nE 's/^ARG TAILSCALE_VERSION="([0-9]+\.[0-9]+\.[0-9]+)"$/\1/p' tailscale/Dockerfile)
+          if [ -z "$VERSION" ]; then
+            echo "::error::Could not read TAILSCALE_VERSION from tailscale/Dockerfile"
+            exit 1
+          fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Current version: $VERSION"
 
@@ -94,11 +98,6 @@ jobs:
           sed -i \
             "s/ARG TAILSCALE_VERSION=\"${OLD_ESC}\"/ARG TAILSCALE_VERSION=\"${NEW}\"/" \
             tailscale/Dockerfile
-
-          # tailscale/build.json
-          sed -i \
-            "s/\"TAILSCALE_VERSION\": \"${OLD_ESC}\"/\"TAILSCALE_VERSION\": \"${NEW}\"/" \
-            tailscale/build.json
 
           # tailscale/config.json - set outright with jq so a patch-level
           # add-on version (e.g. x.y.z.1) is replaced too
@@ -150,14 +149,11 @@ jobs:
           fail=0
           grep -qF "ARG TAILSCALE_VERSION=\"${NEW}\"" tailscale/Dockerfile \
             || { echo "::error::Dockerfile not updated"; fail=1; }
-          [ "$(jq -r '.args.TAILSCALE_VERSION' tailscale/build.json)" = "$NEW" ] \
-            || { echo "::error::build.json not updated"; fail=1; }
           [ "$(jq -r '.version' tailscale/config.json)" = "${NEW}.0" ] \
             || { echo "::error::config.json not updated"; fail=1; }
           [ "$fail" -eq 0 ] || exit 1
 
           echo "=== Dockerfile ===" && grep TAILSCALE_VERSION tailscale/Dockerfile
-          echo "=== build.json ===" && cat tailscale/build.json
           echo "=== config.json (version) ===" && grep '"version"' tailscale/config.json
           echo "=== CHANGELOG (head) ===" && head -10 tailscale/CHANGELOG.md
 
@@ -173,7 +169,6 @@ jobs:
           git add \
             tailscale/CHANGELOG.md \
             tailscale/Dockerfile \
-            tailscale/build.json \
             tailscale/config.json
           if [ "$MODE" = "revert" ]; then
             git commit -m "chore: update Tailscale version to ${NEW} - upstream version ${OLD} was pulled"
