@@ -89,7 +89,7 @@ This value defaults to `false`.
 
 Setting this option to `true` will cause Tailscale to reset its configuration settings by passing the `--reset` argument to `tailscale`.
 
-There are limited circumstances in which this setting is required, such as when changing published routes. In these circumstances, your log output will likely include lines such as
+You don't need this to change or turn off the add-on's other options. It is only required in limited circumstances, such as after removing `login_server`, or if you changed a Tailscale setting that the add-on has no option for from a shell. In these circumstances, your log output will likely include lines such as
 
 ```text
 Error: changing settings via 'tailscale up' requires mentioning all

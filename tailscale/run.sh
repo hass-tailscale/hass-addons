@@ -6,7 +6,10 @@ TAILSCALE_SOCKET="/var/run/tailscale/tailscaled.sock"
 TAILSCALE_FLAGS=()
 TAILSCALED_FLAGS=("-statedir" "/data" "-state" "/data/tailscaled.state" "-socket" "$TAILSCALE_SOCKET")
 
-# Parse config to construct `tailscale up` args
+# Parse config to construct `tailscale up` args.
+# `tailscale up` refuses to run if a setting used last time is left out, so pass
+# every option each time, including the ones that are off. It also refuses
+# repeated flags, so add each flag only once.
 if bashio::config.has_value 'auth_key'; then
     TAILSCALE_FLAGS+=('-authkey' "$(bashio::config 'auth_key')")
 fi
@@ -25,6 +28,8 @@ fi
 
 if bashio::config.has_value 'hostname'; then
     TAILSCALE_FLAGS+=('-hostname' "$(bashio::config 'hostname')")
+else
+    TAILSCALE_FLAGS+=('-hostname=')
 fi
 
 if bashio::config.has_value 'login_server'; then
@@ -33,38 +38,44 @@ fi
 
 if bashio::config.has_value 'advertise_routes'; then
     TAILSCALE_FLAGS+=('-advertise-routes' "$(bashio::config 'advertise_routes')")
+else
+    TAILSCALE_FLAGS+=('-advertise-routes=')
 fi
 
-if bashio::config.has_value 'advertise_exit_node'; then
-    if bashio::config.true 'advertise_exit_node'; then
-        TAILSCALE_FLAGS+=('-advertise-exit-node')
-    fi
+if bashio::config.true 'advertise_exit_node'; then
+    TAILSCALE_FLAGS+=('-advertise-exit-node')
+else
+    TAILSCALE_FLAGS+=('-advertise-exit-node=false')
 fi
 
-if bashio::config.has_value 'advertise_connector'; then
-    if bashio::config.true 'advertise_connector'; then
-        TAILSCALE_FLAGS+=('-advertise-connector')
-    fi
+if bashio::config.true 'advertise_connector'; then
+    TAILSCALE_FLAGS+=('-advertise-connector')
+else
+    TAILSCALE_FLAGS+=('-advertise-connector=false')
 fi
 
-if bashio::config.has_value 'accept_routes'; then
-    if bashio::config.true 'accept_routes'; then
-        TAILSCALE_FLAGS+=('-accept-routes')
-    fi
+if bashio::config.true 'accept_routes'; then
+    TAILSCALE_FLAGS+=('-accept-routes')
+else
+    TAILSCALE_FLAGS+=('-accept-routes=false')
 fi
 
 if bashio::config.has_value 'exit_node'; then
     TAILSCALE_FLAGS+=('-exit-node' "$(bashio::config 'exit_node')")
+else
+    TAILSCALE_FLAGS+=('-exit-node=')
 fi
 
 if bashio::config.has_value 'tags'; then
     TAILSCALE_FLAGS+=('-advertise-tags' "$(bashio::config 'tags')")
+else
+    TAILSCALE_FLAGS+=('-advertise-tags=')
 fi
 
-if bashio::config.has_value 'ssh'; then
-    if bashio::config.true 'ssh'; then
-        TAILSCALE_FLAGS+=('--ssh')
-    fi
+if bashio::config.true 'ssh'; then
+    TAILSCALE_FLAGS+=('--ssh')
+else
+    TAILSCALE_FLAGS+=('--ssh=false')
 fi
 
 if bashio::config.has_value 'port'; then
@@ -77,16 +88,16 @@ if bashio::config.has_value 'userspace_networking'; then
     fi
 fi
 
-if bashio::config.has_value 'disable_dns'; then
-    if bashio::config.true 'disable_dns'; then
-        TAILSCALE_FLAGS+=('--accept-dns=false')
-    fi
+if bashio::config.true 'disable_dns'; then
+    TAILSCALE_FLAGS+=('--accept-dns=false')
+else
+    TAILSCALE_FLAGS+=('--accept-dns=true')
 fi
 
-if bashio::config.has_value 'disable_snat_subnet_routes'; then
-    if bashio::config.true 'disable_snat_subnet_routes'; then
-        TAILSCALE_FLAGS+=('--snat-subnet-routes=false')
-    fi
+if bashio::config.true 'disable_snat_subnet_routes'; then
+    TAILSCALE_FLAGS+=('--snat-subnet-routes=false')
+else
+    TAILSCALE_FLAGS+=('--snat-subnet-routes=true')
 fi
 
 # Request (or renew) the TLS certificate. Failures are logged rather than

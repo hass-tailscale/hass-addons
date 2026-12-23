@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.106.6.1
+
+- Fixes the add-on failing to start after an option such as `ssh`, `advertise_routes` or `exit_node` was turned off or cleared. `reset` is no longer needed for this
+- If you changed one of the add-on's options from a shell with `tailscale set` or `tailscale up`, the add-on now starts and applies the value from its Configuration tab instead of failing to start
+
 ## 1.106.6.0
 
 - Tailscale package updated to version `1.106.6`
