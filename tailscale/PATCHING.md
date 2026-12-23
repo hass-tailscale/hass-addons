@@ -6,7 +6,7 @@ If you're looking to open a PR to bump the Tailscale version:
 
 - Update the add-on version in `config.json`, e.g., for Tailscale `1.2.3`, set the add-on version to `1.2.3.0`
 
-- Update the add-on version in `build.json` and Dockerfile
+- Update `TAILSCALE_VERSION` in the `Dockerfile`
 
 - Add a changelog entry with the content "Tailscale package updated to version `1.2.3`", followed by a link to that version's release notes in the [Tailscale changelog](https://tailscale.com/changelog/)
 
