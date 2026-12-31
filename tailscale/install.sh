@@ -1,7 +1,7 @@
 #! /bin/sh
 set -eu
 
-echo "ARGS: $@"
+echo "ARGS: $*"
 
 BUILD_ARCH="$1"
 TAILSCALE_VERSION="$2"
